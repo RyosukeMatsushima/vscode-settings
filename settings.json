@@ -1,0 +1,53 @@
+{
+    "github.copilot.nextEditSuggestions.enabled": true,
+    "vim.easymotion": true,
+    "vim.incsearch": true,
+    "vim.useSystemClipboard": true,
+    "vim.useCtrlKeys": true,
+    "vim.hlsearch": true,
+    "vim.insertModeKeyBindings": [
+        {
+            "before": ["j", "j"],
+            "after": ["<Esc>"]
+        }
+    ],
+    "vim.normalModeKeyBindingsNonRecursive": [
+        {
+            "before": ["<leader>", "d"],
+            "after": ["d", "d"]
+        },
+        {
+            "before": ["<C-n>"],
+            "commands": [":nohl"]
+        },
+        {
+            "before": ["K"],
+            "commands": ["lineBreakInsert"],
+            "silent": true
+        }
+    ],
+    "vim.leader": "<space>",
+    // To improve performance
+    "extensions.experimental.affinity": {
+        "vscodevim.vim": 1
+    },
+
+    // Copilotと競合しないようにする設定
+    "editor.inlineSuggest.enabled": true, // Copilot補完表示
+    "github.copilot.enable": {
+      "*": true
+    },
+
+    // CopilotとVimのキー競合回避（例：Tabなど）
+    "vim.handleKeys": {
+      "<C-n>": false,  // Copilotの候補次候補に使う場合
+      "<C-p>": false,  // Copilotの候補前候補に使う場合
+      "<Tab>": false,   // Copilot補完確定用に使いたい場合
+      "<C-f>": false
+    },
+
+    "vim.insertModeKeyBindingsNonRecursive": [
+        { "before": ["<C-l>"], "commands": ["editor.action.inlineSuggest.commit"] }
+    ],
+
+}
